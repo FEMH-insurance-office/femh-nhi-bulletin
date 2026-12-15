@@ -1233,3 +1233,16 @@ body.noscroll #top { display: none; }
 .msel-o.parent { border-color: var(--c-border-strong); }
 .msel-o .hint { font-style: normal; font-size: calc(12.5px * var(--fs)); color: var(--c-text-muted); }
 .msel .chip.wide { font-weight: 600; }
+
+/* ── DRG 查詢 ── */
+.drgtable td{vertical-align:top}
+.drgtable td:first-child{white-space:nowrap}
+.drgname b{display:block;font-weight:600}
+.drgname .en{display:block;color:var(--c-text-muted);font-size:calc(14px * var(--fs));
+  line-height:1.5;margin-top:2px}
+.drgtable mark{background:var(--c-important-bg);color:inherit;border-radius:3px;padding:0 1px}
+.drgflag{font-style:normal;color:var(--c-text-muted);cursor:help}
+.drgnote{margin:22px 0 0;font-size:calc(14px * var(--fs));color:var(--c-text-muted);line-height:1.8}
+.drgnote div{display:flex;gap:10px}
+.drgnote dt{font-weight:600;min-width:2em;white-space:nowrap}
+.drgnote dd{margin:0}

@@ -22,7 +22,7 @@
 <meta name="twitter:image" content="https://femh-insurance-office.github.io/femh-nhi-bulletin/assets/og-cover.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/style.css?v=97a1aa8f">
+<link rel="stylesheet" href="../assets/style.css?v=78b60ddd">
 <script>
 // 在畫面繪製前就套上使用者選過的字級。放在 CSS 之後、body 之前是刻意的——
 // 等到 DOMContentLoaded 才套，使用者會先看到標準字級再「跳」一下。
@@ -55,6 +55,7 @@ try { var f = localStorage.getItem('nhi:fs'); if (f) document.documentElement.da
   <div class="wrap">
     <a href="../index.html" >首頁</a>
     <a href="../standard/" >給付規則查詢</a>
+    <a href="../drg/" >DRG查詢</a>
     <a href="../announcements/" >公告查詢</a>
     <a href="../meetings/" >會議決議快訊</a>
 
@@ -209,6 +210,14 @@ try { var f = localStorage.getItem('nhi:fs'); if (f) document.documentElement.da
     <li>給付規定條文取自健保署的<b>試算表版</b>，不是 PDF 版：同一份規定的 PDF 版抽出文字時，
       有些條文會掉字（包含支付標準代碼），試算表版沒有這個問題。</li>
   </ul>
+  <h3>DRG 查詢</h3>
+  <ul>
+    <li>上方選單的「DRG查詢」可以用 <b>DRG 代碼</b>（打 <code>DRG00101</code> 或 <code>00101</code> 都可以）、
+      <b>中文或英文名稱</b>查，也能依 MDC、內外科系篩選。</li>
+    <li>名稱以外還列出權重、幾何平均住院日與上下限臨界點，取自健保署 Tw-DRGs 分類表 Excel 的附表7.3。</li>
+    <li>中文名稱找不到時，會改列「字依序出現」的相近結果（例如打「剖腹產」會列出「剖腹生產」）。</li>
+  </ul>
+
   <p class="warn">給付規則查詢的資料是健保署開放資料的<b>每日快照</b>，
     <b>不是申報依據</b>。點數、生效日、加成條件與申報限制一律以健保署
     最新公告之支付標準為準。</p>
@@ -246,7 +255,7 @@ try { var f = localStorage.getItem('nhi:fs'); if (f) document.documentElement.da
            width="106" height="96" alt="">
       <p>整理單位：<strong>醫療事務處 保險課</strong><br>
         資料來源：<a href="https://www.nhi.gov.tw/" rel="noreferrer">衛生福利部中央健康保險署</a><br>
-        產出時間：2026-12-14 10:20</p>
+        產出時間：2026-12-15 11:12</p>
     </div>
   </div>
 </footer>
