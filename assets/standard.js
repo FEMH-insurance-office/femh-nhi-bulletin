@@ -113,7 +113,7 @@
     if (!loadTz.p) {
       loadTz.p = fetch('../data/tezai.json')
         .then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); })
-        .then(function (d) { tz = d; })
+        .then(function (d) { d.items.forEach(tzDue); tz = d; })
         // 抓不到就當作沒有特材，**一定要重畫**：不然藥品區會一直等它
         .catch(function () { tzFailed = true; })
         .then(function () {
@@ -122,6 +122,15 @@
         });
     }
     return loadTz.p;
+  }
+
+  // 已公告的新點數，到了生效日（台灣時間）就換成現行點數，不必等網站重新佈署
+  var tzToday = (function () {
+    var t = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10).split('-');
+    return (t[0] - 1911) + '/' + t[1] + '/' + t[2];
+  })();
+  function tzDue(r) {
+    if (r[9] && r[9] <= tzToday) { r[3] = r[8]; r[4] = r[9]; r[8] = null; r[9] = ''; }
   }
 
   // 規格、許可證、申請者…原始 2.9 MB，依代碼前綴拆檔，點一個只抓那一份。
@@ -606,7 +615,10 @@
 
       // 健保署已經公告、但還沒生效的新點數。不講的話，月底前查到的點數下個月就不對了。
       if (row[9]) {
-        h += '<p class="tzchange">已公告調整：自 <b>' + esc(row[9]) + '</b> 起支付點數 ' +
+        h += row[3] === null
+          ? '<p class="tzchange">新增品項：自 <b>' + esc(row[9]) + '</b> 起給付，支付點數 <b>' +
+             num(row[8]) + '</b></p>'
+          : '<p class="tzchange">已公告調整：自 <b>' + esc(row[9]) + '</b> 起支付點數 ' +
              num(row[3]) + ' → <b>' + num(row[8]) + '</b></p>';
       }
 
