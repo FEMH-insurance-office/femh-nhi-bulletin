@@ -1,5 +1,5 @@
 // DRG 查詢。1,068 筆全部在瀏覽器比對，跟給付規則查詢同一個做法。
-// 網址就是狀態：?q= 關鍵字、?mdc=、?pm=、?sort=，貼給同事會回到同一個畫面。
+// 網址就是狀態：?q= 關鍵字、?mdc=、?pm=、?sort=、?p=（權重適用期間），貼給同事會回到同一個畫面。
 (function () {
   'use strict';
 
@@ -10,7 +10,7 @@
   function $(id) { return document.getElementById(id); }
   var dq = $('dq'), body = $('dbody'), count = $('dcount');
   var more = $('dmore'), empty = $('dempty');
-  var selMdc = $('dmdc'), selPm = $('dpm'), selSort = $('dsort');
+  var selMdc = $('dmdc'), selPm = $('dpm'), selSort = $('dsort'), selPer = $('dper');
 
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) {
@@ -158,8 +158,25 @@
     if (!more.hidden) { more.textContent = '載入更多（還有 ' + num(view.length - shown) + ' 項）'; }
   }
 
+  // 今天（台灣時間）適用的那一期：起日已到的最後一期。1/1 一到自己換，不必重新佈署
+  function currentPeriod() {
+    var today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+    var now = data.periods[0].from;
+    data.periods.forEach(function (p) { if (p.from <= today) { now = p.from; } });
+    return now;
+  }
+
+  // 把選到那一期的權重接到每一項後面
+  function usePeriod() {
+    var p = data.periods.filter(function (x) { return x.from === selPer.value; })[0];
+    data.items = data.base.map(function (r, i) { return r.concat(p.w[i]); });
+  }
+
   function fromUrl() {
     var p = params();
+    var per = p.get('p');
+    selPer.value = data.periods.some(function (x) { return x.from === per; }) ? per : currentPeriod();
+    usePeriod();
     dq.value = p.get('q') || '';
     selMdc.value = p.get('mdc') || '';
     selPm.value = p.get('pm') || '';
@@ -173,6 +190,7 @@
     if (selMdc.value) { p.set('mdc', selMdc.value); }
     if (selPm.value) { p.set('pm', selPm.value); }
     if (selSort.value) { p.set('sort', selSort.value); }
+    if (selPer.value !== currentPeriod()) { p.set('p', selPer.value); }
     var s = p.toString();
     history.pushState(null, '', location.pathname + (s ? '?' + s : ''));
   }
@@ -188,6 +206,7 @@
   [selMdc, selPm, selSort].forEach(function (s) {
     s.addEventListener('change', function () { toUrl(); compute(); });
   });
+  selPer.addEventListener('change', function () { usePeriod(); toUrl(); compute(); });
   more.addEventListener('click', draw);
   window.addEventListener('popstate', function () { if (data) { fromUrl(); } });
 
@@ -196,10 +215,12 @@
     if (q0 && window.nhiTrackOnce) { window.nhiTrackOnce('drg', q0); }
   })();
 
-  fetch('../data/drg.json')
+  // 檔名改過：舊版程式還在瀏覽器快取裡時讀不到新格式，會顯示載入失敗，不會顯示錯的權重
+  fetch('../data/drg-weights.json')
     .then(function (r) { return r.json(); })
     .then(function (d) {
       data = d;
+      d.base = d.items;
       d.fields.forEach(function (f, i) { F[f] = i; });
       fromUrl();
     })

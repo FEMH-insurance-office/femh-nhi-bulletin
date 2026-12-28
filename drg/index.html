@@ -200,14 +200,14 @@ try { var f = localStorage.getItem('nhi:fs'); if (f) document.documentElement.da
 <h1>DRG 查詢</h1>
 
 <p class="lead">查 Tw-DRGs 3.4 版 1,068 項 DRG 的<b>中文、英文名稱</b>，
-  以及所屬 MDC、內外科系與 115年9-12月 適用權重。
+  以及所屬 MDC、內外科系與適用權重。
   輸入 DRG 代碼或中英文名稱的一部分即可。</p>
 
 <div class="stdwarn">
   <b>資料為健保署公開檔案快照，非申報依據。</b>
   來源：健保署〈<a href="https://www.nhi.gov.tw/ch/cp-6423-28784-2851-1.html" target="_blank" rel="noopener">3.4版Tw-DRG分類表</a>〉115.08.25 更新版
-  （附表7.1 名稱、附表7.2 科系、附表7.3 115年9-12月3.4版1,068項Tw-DRGs權重表）。
-每 1 權重之標準給付額（SPR）為 53,793 點。  分類條件、診斷碼與手術碼請以健保署原表為準。
+  （附表7.1 名稱、附表7.2 科系）。權重表（附表7.3）：
+<span class="drgper" data-from="2026-09-01"><b>115年9–12月</b>，每 1 權重之標準給付額（SPR）53,793 點</span>；<span class="drgper" data-from="2027-01-01"><b>116年1–6月</b>（取自<a href="../announcements/20793/">支付標準修正公告</a>），每 1 權重之標準給付額（SPR）54,750 點</span>。  分類條件、診斷碼與手術碼請以健保署原表為準。
 </div>
 
 <form class="searchbar" id="dbar" role="search">
@@ -218,6 +218,12 @@ try { var f = localStorage.getItem('nhi:fs'); if (f) document.documentElement.da
 </form>
 
 <div class="stdopts">
+  <label>權重適用期間
+    <select id="dper">
+<option value="2026-09-01">115年9–12月</option>
+<option value="2027-01-01">116年1–6月</option>
+    </select>
+  </label>
   <label>MDC
     <select id="dmdc">
       <option value="">全部</option>
@@ -283,7 +289,7 @@ try { var f = localStorage.getItem('nhi:fs'); if (f) document.documentElement.da
 <dl class="drgnote">
   <div><dt>＊</dt><dd>去極值後個案數未滿 20 件，依支付通則暫以核實申報醫療服務點數。</dd></div>
   <div><dt>●</dt><dd>該組 DRG 違反單向邏輯，已校正後之權重。</dd></div>
-  <div><dt>核實申報</dt><dd>權重為 0 者，依支付標準通則採核實申報醫療費用。</dd></div>
+  <div><dt>核實申報</dt><dd>無權重者，依支付標準通則採核實申報醫療費用。</dd></div>
   <div><dt>（原表無中文名稱）</dt><dd>主診斷與手術不相關的 46801–47704 共 10 項，健保署附表7.1.5 只列英文名稱。</dd></div>
 </dl>
 </main>
@@ -298,7 +304,7 @@ try { var f = localStorage.getItem('nhi:fs'); if (f) document.documentElement.da
            width="106" height="96" alt="">
       <p>整理單位：<strong>醫療事務處 保險課</strong><br>
         資料來源：<a href="https://www.nhi.gov.tw/" rel="noreferrer">衛生福利部中央健康保險署</a><br>
-        產出時間：2026-12-28 09:56</p>
+        產出時間：2026-12-28 10:33</p>
     </div>
   </div>
 </footer>
@@ -456,7 +462,7 @@ document.addEventListener('click',e=>{
   }
 })();
 </script>
-<script src="../assets/drg.js?v=8f4af841" defer></script>
+<script src="../assets/drg.js?v=96ae06a8" defer></script>
 
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js"
         data-cf-beacon='{"token": "2b4a9035b23e4acc920ba5db7f249e37"}'></script>
